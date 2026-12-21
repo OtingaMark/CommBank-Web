@@ -47,14 +47,17 @@ export function GoalManager(props: Props) {
   }, [goal.name])
 
   const updateNameOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const nextName = event.target.value
-    setName(nextName)
-   const updatedGoal: Goal = {
-  ...goal,
-    }
-    dispatch(updateGoalRedux(updatedGoal))
-    updateGoalApi(props.goal.id, updatedGoal)
+  const nextName = event.target.value
+  setName(nextName)
+
+  const updatedGoal: Goal = {
+    ...goal,
+    name: nextName,
   }
+
+  dispatch(updateGoalRedux(updatedGoal))
+  updateGoalApi(props.goal.id, updatedGoal)
+}
 
   const updateTargetAmountOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const nextTargetAmount = parseFloat(event.target.value)
@@ -92,9 +95,11 @@ const addIconOnClick = (event: React.MouseEvent) => {
 const pickEmojiOnClick = (emoji: BaseEmoji, event: React.MouseEvent) => {
   event.stopPropagation()
 
+  // Update the selected emoji
   setIcon(emoji.native)
   setEmojiPickerIsOpen(false)
 
+  // Create the updated goal
   const updatedGoal: Goal = {
     ...props.goal,
     icon: emoji.native,
@@ -103,7 +108,10 @@ const pickEmojiOnClick = (emoji: BaseEmoji, event: React.MouseEvent) => {
     targetAmount: targetAmount ?? props.goal.targetAmount,
   }
 
+  // Update Redux state
   dispatch(updateGoalRedux(updatedGoal))
+
+  // Save the updated goal through the PUT request
   updateGoalApi(props.goal.id, updatedGoal)
 }
 
